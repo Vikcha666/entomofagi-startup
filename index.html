@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БиоЗащита: Ферма Энтомофагов | Стартап-проект</title>
+    
+    <!-- Загрузка Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Устанавливаем шрифт Inter по умолчанию */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* Светло-зеленый фон */
+        }
+        .section-padding {
+            padding: 4rem 1rem;
+        }
+        /* Градиент для заголовка */
+        .text-gradient {
+            background-image: linear-gradient(to right, #a7f3d0, #d1fae5); /* Светло-зеленый градиент */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        /* Стиль для секции Hero с фоновым изображением */
+        .hero-background {
+            /* Используем последнюю загруженную ссылку для фона */
+            background-image: url('uploaded:ChatGPT Image 26 окт. 2025 г., 18_45_06.jpg-7be32edf-39f4-4f0b-8bce-2b0b1e12b02c'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            color: white; /* Текст будет белым */
+            background-color: #16a34a; /* Темно-зеленый резервный цвет */
+        }
+        /* Полупрозрачный оверлей для лучшей читаемости текста */
+        .hero-background::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.45); 
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1; /* Чтобы контент был поверх оверлея */
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Навигационная панель -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-green-700">БиоЗащита</div>
+            <nav class="hidden md:flex space-x-8 text-gray-600 font-medium">
+                <a href="#about" class="hover:text-green-600 transition">Актуальность</a>
+                <a href="#product" class="hover:text-green-600 transition">Продукт</a>
+                <a href="#advantages" class="hover:text-green-600 transition">Преимущества</a>
+                <a href="#invest" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition shadow-md">Инвестировать</a>
+            </nav>
+            
+            <!-- Кнопка мобильного меню -->
+            <button id="mobileMenuButton" class="md:hidden p-2 text-green-700 hover:text-green-900 transition rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Мобильное меню (скрыто по умолчанию) -->
+    <div id="mobileMenu" class="md:hidden bg-white shadow-xl transition-all duration-300 ease-in-out hidden fixed w-full z-20">
+        <a href="#about" class="block py-3 px-4 text-gray-600 hover:bg-gray-50 border-t">Актуальность</a>
+        <a href="#product" class="block py-3 px-4 text-gray-600 hover:bg-gray-50 border-t">Продукт</a>
+        <a href="#advantages" class="block py-3 px-4 text-gray-600 hover:bg-gray-50 border-t">Преимущества</a>
+        <a href="#invest" class="block py-3 px-4 bg-green-500 text-white text-center hover:bg-green-600 transition">Инвестировать</a>
+    </div>
+
+    <main>
+        
+        <!-- Секция Hero с фоновым изображением -->
+        <section class="section-padding pt-20 pb-16 hero-background h-[600px] flex items-center">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 hero-content text-center">
+                <h1 class="text-5xl md:text-6xl font-extrabold mb-4 leading-tight text-white">
+                    <span class="text-gradient">ЖИВАЯ ЗАЩИТА РАСТЕНИЙ БЕЗ ХИМИИ</span>
+                    <br> <span class="text-3xl md:text-4xl text-white opacity-90">ФЕРМА ЭНТОМОФАГОВ</span>
+                </h1>
+                <p class="text-xl text-white opacity-80 mb-8 max-w-2xl mx-auto">
+                    Революционный стартап-проект, направленный на восстановление биоразнообразия и создание экологически чистой продукции.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#invest" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 bg-green-600 text-white text-lg font-bold rounded-full shadow-lg hover:bg-green-700 transition transform hover:scale-105">
+                        Узнать, как инвестировать
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                    <!-- КНОПКА ИЗМЕНЕНА: Сразу открывает почту -->
+                    <a href="mailto:asmanovd05@vk.com" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 bg-white text-green-700 text-lg font-bold rounded-full shadow-lg hover:bg-gray-200 transition transform hover:scale-105">
+                        Написать на почту
+                        <!-- Иконка Почты/Контакта -->
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-2 4v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция 1: Актуальность -->
+        <section id="about" class="section-padding bg-green-50">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-green-800 mb-12">Почему это актуально?</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-green-600">
+                        <h3 class="text-2xl font-semibold text-green-700 mb-3">Экологический урон</h3>
+                        <p class="text-gray-600">Производства наносят урон экосистемам и биоразнообразию в погоне за прибылью, игнорируя состояние окружающей среды.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-green-600">
+                        <h3 class="text-2xl font-semibold text-green-700 mb-3">Опасность Пестицидов</h3>
+                        <p class="text-gray-600">Пестициды загрязняют почву и воду, вредят полезным насекомым (пчелам, дождевым червям) и вызывают устойчивость у вредителей.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-green-600">
+                        <h3 class="text-2xl font-semibold text-green-700 mb-3">Спрос на Органику</h3>
+                        <p class="text-gray-600">Растет современная тенденция на правильное питание. Возрастает спрос на экологически чистые и органические продукты.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция 2: Продукт -->
+        <section id="product" class="section-padding">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Наш Продукт: Энтомофаги</h2>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    
+                    <div>
+                        <p class="text-xl text-gray-700 mb-6">
+                            <span class="font-bold text-green-600">Энтомофаги</span> — это хищные организмы, которые питаются вредителями сельскохозяйственных культур (тля, белокрылка, трипсы, клещи), естественным образом контролируя их численность.
+                        </p>
+                        <ul class="space-y-4 text-lg text-gray-600">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 mr-3 text-green-500 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>**Продукт:** Выделенные виды энтомофагов, подходящие для климата региона.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 mr-3 text-green-500 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>**Технология:** Выращивание на трутневом расплоде (зеленая технология) в специализированной лаборатории.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 mr-3 text-green-500 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>**Применение:** Использование в закрытом и открытом грунте для биологического контроля вредителей.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-100 p-8 rounded-2xl shadow-xl">
+                        <h3 class="text-3xl font-bold text-gray-800 mb-4">Наш подход</h3>
+                        <p class="text-gray-600 mb-4">Наша идея заключается в создании лаборатории для научных исследований и разведения энтомофагов с использованием инновационных зеленых технологий. Это позволяет нам восстанавливать биоразнообразие и предлагать стабильный, качественный продукт.</p>
+                        <div class="text-center">
+                             <span class="inline-block px-4 py-2 bg-green-200 text-green-800 font-semibold rounded-full text-sm">Лабораторные исследования</span>
+                             <span class="inline-block px-4 py-2 bg-green-200 text-green-800 font-semibold rounded-full text-sm">Фасовка и хранение</span>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция 3: Преимущества -->
+        <section id="advantages" class="section-padding bg-green-50">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-green-800 mb-12">Энтомофаги vs Пестициды: Ключевые Преимущества</h2>
+                
+                <div class="grid md:grid-cols-2 gap-10">
+                    
+                    <!-- Преимущества Энтомофагов -->
+                    <div class="bg-white p-6 rounded-xl shadow-2xl">
+                        <h3 class="text-2xl font-bold text-green-600 mb-4 flex items-center">
+                            <svg class="w-7 h-7 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                            Энтомофаги
+                        </h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><span class="text-green-500 font-bold mr-2 text-xl">&bull;</span> Улучшают качество и количество урожая</li>
+                            <li class="flex items-start"><span class="text-green-500 font-bold mr-2 text-xl">&bull;</span> Снижают загрязнение воды и почвы</li>
+                            <li class="flex items-start"><span class="text-green-500 font-bold mr-2 text-xl">&bull;</span> Безопасны для здоровья человека и животных</li>
+                            <li class="flex items-start"><span class="text-green-500 font-bold mr-2 text-xl">&bull;</span> Экономически выгодны в долгосрочной перспективе</li>
+                        </ul>
+                    </div>
+
+                    <!-- Недостатки Пестицидов -->
+                    <div class="bg-red-50 p-6 rounded-xl shadow-2xl">
+                        <h3 class="text-2xl font-bold text-red-600 mb-4 flex items-center">
+                            <svg class="w-7 h-7 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+                            Пестициды
+                        </h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><span class="text-red-500 font-bold mr-2 text-xl">&bull;</span> Химическое воздействие на урожай</li>
+                            <li class="flex items-start"><span class="text-red-500 font-bold mr-2 text-xl">&bull;</span> Загрязнение экосистем и снижение биоразнообразия</li>
+                            <li class="flex items-start"><span class="text-red-500 font-bold mr-2 text-xl">&bull;</span> Риск заболеваний для рабочих</li>
+                            <li class="flex items-start"><span class="text-red-500 font-bold mr-2 text-xl">&bull;</span> Развитие устойчивости у вредителей</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция 4: Инвестиции и Контакты -->
+        <section id="invest" class="section-padding bg-green-700 text-white">
+            <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold mb-4">Инвестируйте в Экологию и Прибыль</h2>
+                <p class="text-xl mb-8 opacity-90">
+                    Мы ищем инвесторов и партнеров для создания передовой лаборатории и масштабирования производства энтомофагов.
+                </p>
+                <div class="space-y-4 md:space-y-0 md:space-x-6">
+                    <button id="showInvestmentInfo" class="inline-flex items-center px-8 py-3 bg-white text-green-700 text-lg font-bold rounded-full shadow-lg hover:bg-gray-100 transition transform hover:scale-105">
+                        Требуемые Инвестиции
+                    </button>
+                    <!-- Ссылка на почту -->
+                    <a href="mailto:asmanovd05@vk.com" class="inline-flex items-center px-8 py-3 border-2 border-white text-white text-lg font-bold rounded-full shadow-lg hover:bg-white hover:text-green-700 transition transform hover:scale-105">
+                        Связаться с Командой
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Футер -->
+        <footer class="bg-gray-800 text-white py-8">
+            <div class="max-w-7xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+                <p class="text-sm">&copy; 2025 Стартап "БиоЗащита". Все права защищены.</p>
+                <!-- Ссылка на почту -->
+                <p class="text-sm mt-2">По вопросам сотрудничества: <a href="mailto:asmanovd05@vk.com" class="text-green-400 hover:underline">asmanovd05@vk.com</a></p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Модальное окно для информации об инвестициях -->
+    <div id="investmentModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden transition-opacity duration-300">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-sm w-full relative">
+            <button id="closeModalButton" class="absolute top-3 right-3 text-gray-500 hover:text-gray-800 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 class="text-2xl font-bold text-green-700 mb-4">Требуемые Инвестиции</h3>
+            <p class="text-gray-600 mb-4">
+                Для запуска проекта необходимы инвестиции на:
+            </p>
+            <ul class="list-disc list-inside text-left text-gray-700 space-y-1">
+                <li>Аренда и ремонт лаборатории</li>
+                <li>Закупка и установка оборудования</li>
+                <li>Приобретение маточного поголовья энтомофагов</li>
+                <li>Проведение научных исследований</li>
+            </ul>
+            <p class="mt-4 text-sm text-gray-500">
+                Срок окупаемости: Прогноз на 1-3 года.
+            </p>
+        </div>
+    </div>
+
+
+    <script>
+        // Код JavaScript для интерактивности
+
+        // 1. Управление Мобильным Меню
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Скрыть меню при клике на ссылку
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Управление Модальным Окном Инвестиций
+        const showInvestmentInfo = document.getElementById('showInvestmentInfo');
+        const investmentModal = document.getElementById('investmentModal');
+        const closeModalButton = document.getElementById('closeModalButton');
+
+        function openModal() {
+            investmentModal.classList.remove('hidden');
+            // Добавляем небольшой таймаут, чтобы transition сработал красиво
+            setTimeout(() => {
+                investmentModal.style.opacity = '1';
+            }, 10);
+        }
+
+        function closeModal() {
+            investmentModal.style.opacity = '0';
+            setTimeout(() => {
+                investmentModal.classList.add('hidden');
+            }, 300); // Соответствует длительности transition
+        }
+
+        showInvestmentInfo.addEventListener('click', openModal);
+        closeModalButton.addEventListener('click', closeModal);
+
+        // Закрытие модального окна по клику вне его (на оверлей)
+        investmentModal.addEventListener('click', (e) => {
+            if (e.target === investmentModal) {
+                closeModal();
+            }
+        });
+        
+        // Закрытие модального окна по нажатию Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !investmentModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
